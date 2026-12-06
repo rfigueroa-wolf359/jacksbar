@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d0b0a">
+<title>Jack's Bar-B-Q on the Water — Lake Elsinore (Design Concept)</title>
+<meta name="description" content="Design concept for Jack's Bar-B-Q on the Water: smoked brisket, ribs and tri-tip on the shore of Lake Elsinore.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rfigueroa-wolf359.github.io/jacksbar/">
+<meta property="og:title" content="Jack's Bar-B-Q on the Water · Proposed new website">
+<meta property="og:description" content="A modern, mobile-friendly redesign for Jack's Bar-B-Q on Lake Elsinore: menu, catering, live music and online ordering.">
+<meta property="og:image" content="https://rfigueroa-wolf359.github.io/jacksbar/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0b0a; --bg2:#151210; --bg3:#1f1a17;
+  --ember:#ff6a2b; --ember2:#ffa048; --gold:#f5c16c; --lake:#46b3c2;
+  --cream:#f6eee2; --muted:#a99c8f; --line:rgba(255,255,255,.09);
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{width:min(1240px,92%);margin-inline:auto}
+.display{font-family:Anton,Impact,sans-serif;text-transform:uppercase;line-height:.92;letter-spacing:.005em;font-weight:400}
+.serif{font-family:"Playfair Display",Georgia,serif;font-style:italic;text-transform:none;letter-spacing:0}
+.ember-text{background:linear-gradient(100deg,var(--gold) 0%,var(--ember2) 40%,var(--ember) 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-flex;align-items:center;gap:.7rem;text-transform:uppercase;letter-spacing:.28em;font-size:.72rem;font-weight:700;color:var(--ember2)}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.sec-title{font-size:clamp(2.8rem,7vw,5.6rem);margin:.8rem 0 1.2rem}
+.sec-sub{color:var(--muted);max-width:560px;font-size:1.05rem}
+section{padding:clamp(5rem,10vw,8.5rem) 0;position:relative}
+
+/* film grain */
+body::before{content:"";position:fixed;inset:-50%;z-index:200;pointer-events:none;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(1%,3%)}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:1rem 1.6rem;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-ember{background:linear-gradient(120deg,var(--ember),var(--ember2));color:#fff;box-shadow:0 10px 30px -6px rgba(255,106,43,.6)}
+.btn-ember:hover{box-shadow:0 16px 40px -6px rgba(255,106,43,.8)}
+.btn-glass{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn-glass:hover{background:rgba(255,255,255,.16)}
+
+/* demo ribbon */
+.demo{position:relative;z-index:70;background:var(--gold);color:#2a1a0a;text-align:center;font-size:.76rem;font-weight:600;padding:.4rem 1rem}
+
+/* nav */
+.nav{position:fixed;left:0;right:0;top:30px;z-index:60;transition:background .35s,top .35s,box-shadow .35s}
+.nav.scrolled{top:0;background:rgba(13,11,10,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+.logo img{width:50px;height:50px;border-radius:12px;object-fit:cover;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+.logo b{font-family:Anton;font-weight:400;font-size:1.35rem;letter-spacing:.03em;text-transform:uppercase;line-height:1}
+.logo b small{display:block;font-family:"Playfair Display";font-style:italic;font-size:.85rem;text-transform:none;color:var(--gold);letter-spacing:0;margin-top:2px}
+.nav ul{display:flex;gap:2rem;list-style:none;font-size:.9rem;font-weight:500}
+.nav ul a{text-decoration:none;opacity:.82;position:relative;padding:.3rem 0}
+.nav ul a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--ember);transition:width .25s}
+.nav ul a:hover{opacity:1}.nav ul a:hover::after{width:100%}
+.burger{display:none;background:none;border:0;cursor:pointer;width:44px;height:44px;position:relative}
+.burger span{position:absolute;left:10px;right:10px;height:2px;background:#fff;transition:.3s}
+.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:26px}
+.burger.x span:nth-child(1){top:21px;transform:rotate(45deg)}.burger.x span:nth-child(2){top:21px;transform:rotate(-45deg)}
+
+/* HERO */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;display:flex;align-items:flex-end;padding:0}
+.slides{position:absolute;inset:0}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1.8s ease}
+.slides img.on{opacity:1;animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1.15) translate(1%,1%)}to{transform:scale(1.02) translate(0,0)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:
+  radial-gradient(ellipse at 20% 100%,rgba(255,106,43,.28),transparent 55%),
+  linear-gradient(180deg,rgba(13,11,10,.55) 0%,rgba(13,11,10,.1) 30%,rgba(13,11,10,.35) 60%,var(--bg) 100%)}
+#embers{position:absolute;inset:0;z-index:2;pointer-events:none}
+.hero-inner{position:relative;z-index:3;padding-bottom:clamp(3rem,8vh,6rem);width:100%}
+.hero h1{font-size:clamp(4rem,13.5vw,12.5rem);text-shadow:0 10px 60px rgba(0,0,0,.45)}
+.hero h1 .l2{display:block}
+.hero h1 .serif{font-size:.42em;display:inline-block;color:var(--gold);margin:.15em 0 .05em .05em;text-shadow:none}
+.hero .lead{max-width:520px;font-size:clamp(1.02rem,2vw,1.2rem);color:#efe3d3;margin:1.4rem 0 2.2rem}
+.hero .ctas{display:flex;gap:.8rem;flex-wrap:wrap}
+.chips{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:2.2rem}
+.chip{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem .95rem;border-radius:999px;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:.82rem;font-weight:500}
+.dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.7);animation:pulse 2s infinite}
+.dot.closed{background:#f87171;animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.scroll-cue{position:absolute;right:4%;bottom:3rem;z-index:3;writing-mode:vertical-rl;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:.8rem}
+.scroll-cue::after{content:"";width:1px;height:60px;background:linear-gradient(var(--ember),transparent);animation:cue 2s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.slide-dots{position:absolute;z-index:3;bottom:1.4rem;left:50%;transform:translateX(-50%);display:flex;gap:.45rem}
+.slide-dots i{width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.3);transition:.4s}
+.slide-dots i.on{width:44px;background:var(--ember)}
+
+/* MARQUEE */
+.marquee{background:var(--ember);color:#1a0d05;overflow:hidden;transform:rotate(-1.2deg);margin:-1.2rem -2% 0;width:104%;position:relative;z-index:5;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.marquee .track{display:flex;width:max-content;animation:mq 32s linear infinite}
+.marquee span{font-family:Anton;font-size:clamp(1.3rem,2.6vw,2rem);text-transform:uppercase;padding:.75rem 1.2rem;white-space:nowrap}
+.marquee span.s{color:#fff}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* INTRO */
+.intro{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(2.5rem,6vw,6rem);align-items:center}
+.intro p.big{font-size:clamp(1.5rem,2.8vw,2.3rem);line-height:1.3;font-weight:500;letter-spacing:-.01em}
+.intro p.big em{font-family:"Playfair Display";color:var(--gold)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.stat{background:var(--bg);padding:2rem 1.6rem}
+.stat b{font-family:Anton;font-weight:400;font-size:clamp(3rem,6vw,4.6rem);line-height:1;display:block}
+.stat span{color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.14em}
+.vet-pill{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.8rem;padding:.6rem 1rem;border:1px solid rgba(245,193,108,.35);border-radius:999px;color:var(--gold);font-weight:600;font-size:.88rem}
+
+/* MENU BENTO */
+.menu-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:260px;gap:1rem;margin-top:3.2rem}
+.card{position:relative;border-radius:var(--r);overflow:hidden;isolation:isolate;background:var(--bg3)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1),filter .6s;filter:saturate(1.05)}
+.card:hover img{transform:scale(1.08);filter:saturate(1.25)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(10,8,7,.92) 100%);z-index:1}
+.card .txt{position:absolute;left:0;right:0;bottom:0;padding:1.5rem;z-index:2}
+.card h3{font-family:Anton;font-weight:400;text-transform:uppercase;font-size:clamp(1.6rem,2.4vw,2.2rem);line-height:1}
+.card p{color:#d9ccbd;font-size:.92rem;margin-top:.45rem;max-width:36ch}
+.card .tag{position:absolute;top:1rem;left:1rem;z-index:2;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.35rem .7rem;border-radius:999px;background:rgba(13,11,10,.65);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(6px)}
+.card .tag.hot{background:var(--ember);border:0;color:#fff}
+.c-xl{grid-column:span 2;grid-row:span 2}
+.card.light{background:#f6eee2}.card.light img{object-fit:contain;padding:8% 10% 30%}.card.light::after{background:linear-gradient(180deg,transparent 55%,rgba(10,8,7,.9) 100%)}
+.c-xl h3{font-size:clamp(2.4rem,4.5vw,3.8rem)}
+.c-w{grid-column:span 2}
+.c-t{grid-row:span 2}
+
+/* PARALLAX BREAK */
+.break{height:clamp(420px,80vh,760px);position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;padding:0}
+.break img{position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover;will-change:transform}
+.break::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at center,rgba(13,11,10,.35),rgba(13,11,10,.78))}
+.break .q{position:relative;z-index:2;padding:0 6%}
+.break h2{font-size:clamp(3rem,9vw,8rem)}
+.break h2 .serif{display:block;font-size:.45em;color:var(--gold);margin-bottom:.2em}
+
+/* LAKESIDE */
+.lake-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.5rem,6vw,5.5rem);align-items:center}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:230px 230px;gap:.9rem}
+.mosaic img{width:100%;height:100%;object-fit:cover;border-radius:var(--r);cursor:zoom-in;transition:transform .5s}
+.mosaic img:hover{transform:scale(1.025)}
+.mosaic img:first-child{grid-row:span 2}
+.feats{list-style:none;margin-top:2.2rem;display:grid;gap:0;border-top:1px solid var(--line)}
+.feats li{display:grid;grid-template-columns:70px 1fr;align-items:center;padding:1.2rem 0;border-bottom:1px solid var(--line)}
+.feats b{font-family:Anton;font-weight:400;font-size:2.2rem;color:var(--lake);line-height:1}
+.feats strong{display:block;font-size:1.05rem}
+.feats span{color:var(--muted);font-size:.92rem}
+
+/* MUSIC */
+.music{background:radial-gradient(ellipse at 80% 30%,rgba(255,106,43,.22),transparent 55%),radial-gradient(ellipse at 10% 90%,rgba(70,179,194,.15),transparent 50%),var(--bg2);overflow:hidden}
+.music-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(2.5rem,6vw,5rem);align-items:center}
+.stage-days{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:2.2rem 0}
+.stage-days div{border:1px solid var(--line);border-radius:var(--r);padding:1.5rem;background:rgba(255,255,255,.03)}
+.stage-days b{font-family:Anton;font-weight:400;font-size:2.4rem;line-height:1;display:block;text-transform:uppercase}
+.stage-days span{color:var(--gold);font-weight:600}
+.poster-wrap{perspective:1200px}
+.poster{border-radius:18px;overflow:hidden;transform:rotateY(-10deg) rotateX(4deg);box-shadow:-30px 40px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);transition:transform .7s cubic-bezier(.2,.7,.2,1);cursor:zoom-in}
+.poster:hover{transform:rotateY(0) rotateX(0) scale(1.02)}
+.poster img{width:100%}
+
+/* HOURS */
+.hours-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:1.2rem;margin-top:3rem}
+.panel{border:1px solid var(--line);border-radius:var(--r);padding:clamp(1.6rem,3vw,2.6rem);background:var(--bg2)}
+.row{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;border-bottom:1px dashed var(--line);font-size:1.02rem}
+.row:last-child{border-bottom:0}
+.row span{color:var(--muted)}
+.row b{font-weight:600;text-align:right}
+.hh{position:relative;overflow:hidden;background:linear-gradient(145deg,#ff6a2b,#c2410c 60%,#7c2d12);border:0}
+.hh::after{content:"🍻";position:absolute;right:-10px;bottom:-30px;font-size:9rem;opacity:.18;transform:rotate(-12deg)}
+.hh .display{font-size:clamp(4rem,8vw,6.5rem);margin:.6rem 0 .2rem}
+.hh p{font-size:1.1rem;opacity:.95}
+
+/* CATERING */
+.cater{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3.2rem}
+.cater .card{height:440px;text-decoration:none}
+.cater .card .go{display:inline-flex;margin-top:1rem;font-weight:600;color:var(--ember2);gap:.4rem;transition:gap .2s}
+.cater .card:hover .go{gap:.8rem}
+
+/* GALLERY */
+.gallery{columns:4 220px;column-gap:.8rem;margin-top:3rem}
+.gallery img{width:100%;margin-bottom:.8rem;border-radius:16px;break-inside:avoid;cursor:zoom-in;transition:transform .4s,opacity .3s}
+.gallery img:hover{transform:scale(.98);opacity:.88}
+.vet-band{margin-top:2.5rem;background:#fff;border-radius:var(--r);overflow:hidden}
+.vet-band img{width:100%;max-height:230px;object-fit:contain}
+
+/* REVIEWS */
+.reviews-box{border:1px solid var(--line);border-radius:28px;padding:clamp(2rem,5vw,4rem);display:grid;grid-template-columns:auto 1fr auto;gap:2.5rem;align-items:center;background:radial-gradient(ellipse at 0% 0%,rgba(245,193,108,.12),transparent 60%),var(--bg2)}
+.score{font-family:Anton;font-size:clamp(5rem,12vw,8.5rem);line-height:.85}
+.stars{font-size:1.5rem;letter-spacing:.12em;color:var(--gold)}
+.rv-links{display:flex;flex-direction:column;gap:.7rem}
+
+/* VISIT */
+.visit-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(2rem,5vw,4rem);align-items:stretch}
+.lines{display:grid;gap:1.1rem;margin:2rem 0 2.2rem}
+.lines a{display:flex;align-items:center;gap:1rem;text-decoration:none;font-size:1.08rem}
+.lines i{font-style:normal;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(255,106,43,.14);flex:0 0 48px}
+.map{border-radius:var(--r);overflow:hidden;min-height:420px;border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;filter:invert(.92) hue-rotate(180deg) saturate(.7) contrast(.9)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:4rem 0 7rem;overflow:hidden}
+.foot-word{font-family:Anton;text-transform:uppercase;font-size:clamp(4rem,17vw,15rem);line-height:.85;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.14);white-space:nowrap;margin-bottom:2.5rem}
+.foot{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;color:var(--muted);font-size:.92rem}
+.socials{display:flex;gap:.6rem;margin-top:.8rem}
+.socials a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);text-decoration:none;font-size:.75rem;font-weight:700;color:var(--cream);transition:.2s}
+.socials a:hover{background:var(--ember);border-color:var(--ember)}
+
+/* MOBILE BAR */
+.mbar{display:none;position:fixed;left:.7rem;right:.7rem;bottom:calc(.7rem + env(safe-area-inset-bottom));z-index:65;gap:.45rem;padding:.45rem;border-radius:999px;background:rgba(20,17,15,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.mbar a{flex:1;padding:.85rem .4rem;font-size:.88rem}
+
+/* LIGHTBOX */
+.lb{position:fixed;inset:0;z-index:150;background:rgba(5,4,4,.95);display:none;align-items:center;justify-content:center}
+.lb.open{display:flex}
+.lb img{max-width:92vw;max-height:86vh;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+.lb button{position:absolute;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;width:52px;height:52px;border-radius:50%;font-size:1.4rem;cursor:pointer}
+.lb .x{top:1.2rem;right:1.2rem}.lb .pv{left:1.2rem;top:50%;transform:translateY(-50%)}.lb .nx{right:1.2rem;top:50%;transform:translateY(-50%)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+.hero .rv{transition-duration:1.4s}
+
+
+/* ===== v5 upgrades ===== */
+/* preloader */
+#loader{position:fixed;inset:0;z-index:300;background:var(--bg);display:grid;place-items:center;transition:opacity .8s ease,visibility .8s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .in{display:flex;flex-direction:column;align-items:center;gap:1.4rem}
+#loader img{width:180px;border-radius:16px;animation:lpulse 1.6s ease-in-out infinite}
+@keyframes lpulse{50%{transform:scale(1.04);filter:drop-shadow(0 0 24px rgba(255,106,43,.55))}}
+#loader .bar{width:180px;height:2px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden}
+#loader .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--ember));animation:lbar 1.6s ease forwards}
+@keyframes lbar{to{width:100%}}
+
+/* scroll progress */
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:90;background:linear-gradient(90deg,var(--gold),var(--ember2),var(--ember));box-shadow:0 0 12px rgba(255,106,43,.7)}
+
+/* cursor glow (desktop) */
+#glow{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;z-index:4;background:radial-gradient(circle,rgba(255,120,50,.13),transparent 62%);mix-blend-mode:screen;transition:opacity .4s;opacity:0}
+#dot{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--ember2);pointer-events:none;z-index:95;opacity:0;transition:width .25s,height .25s,margin .25s,background .25s,opacity .3s;mix-blend-mode:difference}
+#dot.big{width:54px;height:54px;margin:-27px 0 0 -27px;background:#fff}
+@media (hover:hover) and (pointer:fine){body.cur #glow,body.cur #dot{opacity:1}}
+
+/* hero headline line-mask reveal */
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .ln>span{display:inline-block;transform:translateY(110%);transition:transform 1.3s cubic-bezier(.16,1,.3,1)}
+.hero.go h1 .ln>span{transform:none}
+.hero.go h1 .ln:nth-child(2)>span{transition-delay:.12s}
+.hero.go h1 .ln:nth-child(3)>span{transition-delay:.24s}
+.hero h1.rv{opacity:1;transform:none}
+
+/* drifting smoke */
+.smoke{position:absolute;inset:-20%;z-index:2;pointer-events:none;opacity:.55;mix-blend-mode:screen;filter:blur(30px)}
+.smoke i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 65%);animation:drift 26s linear infinite}
+.smoke i:nth-child(1){width:60vw;height:60vw;left:-10%;top:40%}
+.smoke i:nth-child(2){width:45vw;height:45vw;left:40%;top:55%;animation-duration:32s;animation-delay:-8s}
+.smoke i:nth-child(3){width:50vw;height:50vw;left:70%;top:35%;animation-duration:38s;animation-delay:-16s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-8vw,-14vh) scale(1.25)}100%{transform:translate(0,0) scale(1)}}
+
+/* second marquee, outlined, reverse */
+.marquee.alt{background:transparent;transform:rotate(1.2deg);margin-top:-.2rem;box-shadow:none;border-block:1px solid rgba(255,255,255,.08);z-index:4}
+.marquee.alt .track{animation-direction:reverse;animation-duration:44s}
+.marquee.alt span{color:transparent;-webkit-text-stroke:1px rgba(246,238,226,.35)}
+.marquee.alt span.s{-webkit-text-stroke:0;color:var(--ember)}
+
+/* image wipe reveal */
+.wipe{clip-path:inset(0 0 100% 0);transition:clip-path 1.3s cubic-bezier(.77,0,.18,1)}
+.wipe.in{clip-path:inset(0 0 0 0)}
+.wipe img{transform:scale(1.25);transition:transform 1.8s cubic-bezier(.16,1,.3,1)}
+.wipe.in img{transform:scale(1)}
+.card.wipe.in:hover img{transform:scale(1.08)}
+
+/* tilt + glare */
+.tilt{transform-style:preserve-3d;will-change:transform;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.tilt .glare{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.22),transparent 55%)}
+.tilt:hover .glare{opacity:1}
+
+/* A DAY AT JACK'S — pinned horizontal scroll */
+.day{padding:0;background:var(--bg)}
+.day .pin{height:var(--h,400vh);position:relative}
+.day .sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.day .head{width:min(1240px,92%);margin:0 auto 2.2rem;display:flex;justify-content:space-between;align-items:flex-end;gap:1rem}
+.day .head h2{font-size:clamp(2.6rem,6vw,5rem);margin:.6rem 0 0}
+.day .clock{font-family:Anton;font-size:clamp(2.2rem,5vw,4rem);color:var(--gold);min-width:5ch;text-align:right}
+.day .rail{display:flex;gap:1.4rem;padding-left:4vw;will-change:transform}
+.panel2{flex:0 0 clamp(300px,38vw,560px);height:min(62vh,560px);border-radius:26px;overflow:hidden;position:relative;isolation:isolate}
+.panel2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.panel2::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,11,10,.1) 30%,rgba(13,11,10,.92));z-index:1}
+.panel2 .t{position:absolute;z-index:2;left:1.8rem;right:1.8rem;bottom:1.8rem}
+.panel2 .tm{display:inline-block;font-weight:700;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;padding:.35rem .75rem;border-radius:999px;background:var(--ember);color:#fff}
+.panel2 h3{font-family:Anton;font-weight:400;text-transform:uppercase;font-size:clamp(2rem,3.4vw,3rem);line-height:1;margin:.8rem 0 .4rem}
+.panel2 p{color:#ddd0c2;max-width:40ch}
+.day .track2{width:min(1240px,92%);margin:2.2rem auto 0;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.day .track2 i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--gold),var(--ember))}
+
+/* photo ribbon */
+.ribbon{overflow:hidden;padding:1rem 0 4rem;display:grid;gap:1rem;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ribbon .row{display:flex;gap:1rem;width:max-content;animation:mq 60s linear infinite}
+.ribbon .row.r2{animation-direction:reverse;animation-duration:70s}
+.ribbon img{height:clamp(140px,18vw,230px);width:auto;border-radius:16px;object-fit:cover;aspect-ratio:4/3}
+.ribbon:hover .row{animation-play-state:paused}
+
+/* veteran feature */
+.vet{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.vet .badge2{background:#fff;border-radius:28px;padding:2.2rem;box-shadow:0 30px 70px rgba(0,0,0,.5);transform:rotate(-2deg)}
+.vet .badge2 img{width:100%}
+.vet blockquote{font-family:"Playfair Display";font-style:italic;font-size:clamp(1.6rem,3vw,2.5rem);line-height:1.25;margin:1.2rem 0 1.4rem}
+.vet blockquote b{font-style:normal;font-family:Anton;font-weight:400;color:var(--ember2);letter-spacing:.02em}
+
+/* buttons shine */
+.btn-ember{position:relative;overflow:hidden}
+.btn-ember::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%,70%{left:-60%}100%{left:130%}}
+
+/* footer word gradient sweep */
+.foot-word{background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(255,140,60,.55),rgba(255,255,255,.06));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;animation:sweep 8s linear infinite}
+@keyframes sweep{to{background-position:-200% 0}}
+
+@media (max-width:980px){
+  .vet{grid-template-columns:1fr}
+  .vet .badge2{max-width:420px}
+  .day .pin{height:auto!important}
+  .day .sticky{position:relative;height:auto;padding:4.5rem 0}
+  .day .rail{overflow-x:auto;scroll-snap-type:x mandatory;padding:0 4vw 1rem;transform:none!important;scrollbar-width:none}
+  .day .rail::-webkit-scrollbar{display:none}
+  .panel2{scroll-snap-align:center;flex-basis:80vw;height:440px}
+  .day .track2{display:none}
+}
+
+@media (max-width:980px){
+  .nav ul,.nav .btn-ember{display:none}
+  .burger{display:block}
+  .nav ul.open{display:flex;flex-direction:column;position:fixed;inset:76px 0 auto 0;background:rgba(13,11,10,.97);padding:2rem 6%;gap:1.4rem;font-size:1.3rem;border-bottom:1px solid var(--line)}
+  .intro,.lake-grid,.music-grid,.hours-grid,.visit-grid{grid-template-columns:1fr}
+  .bento{grid-template-columns:1fr 1fr;grid-auto-rows:220px}
+  .c-xl{grid-column:span 2;grid-row:span 2}
+  .c-t{grid-row:span 1}
+  .cater{grid-template-columns:1fr}
+  .cater .card{height:340px}
+  .reviews-box{grid-template-columns:1fr;text-align:left}
+  .rv-links{flex-direction:row;flex-wrap:wrap}
+  .mbar{display:flex}
+  .scroll-cue{display:none}
+  .mosaic{grid-template-rows:170px 170px}
+  .poster{transform:none}
+}
+@media (max-width:560px){
+  .bento{grid-template-columns:1fr;grid-auto-rows:280px}
+  .c-xl,.c-w{grid-column:span 1;grid-row:span 1}
+  .c-xl{grid-row:span 1;height:auto}
+  .stats .stat{padding:1.5rem 1.1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .slides img.on{transform:none}
+}
+html{scroll-padding-top:90px}
+
+/* ===== virtual assistant ===== */
+.bot-fab{position:fixed;right:1.4rem;bottom:calc(1.4rem + env(safe-area-inset-bottom));z-index:70;width:60px;height:60px;border-radius:50%;border:0;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--ember),var(--ember2));box-shadow:0 16px 40px -10px rgba(255,106,43,.75);display:grid;place-items:center;transition:transform .25s}
+.bot-fab:hover{transform:translateY(-3px) scale(1.05)}
+.bot-fab svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;grid-area:1/1;transition:opacity .2s,transform .25s}
+.bot-fab .i-x{opacity:0;transform:rotate(-90deg)}
+.bot-fab.open .i-chat{opacity:0;transform:rotate(90deg)}.bot-fab.open .i-x{opacity:1;transform:none}
+.bot-ping{position:absolute;inset:0;border-radius:50%;border:2px solid var(--ember);animation:botping 2.4s ease-out infinite}
+.bot-fab.open .bot-ping,.bot-fab.seen .bot-ping{display:none}
+@keyframes botping{from{transform:scale(1);opacity:.8}to{transform:scale(1.6);opacity:0}}
+.bot-panel{position:fixed;right:1.4rem;bottom:calc(6.2rem + env(safe-area-inset-bottom));z-index:70;width:min(380px,calc(100vw - 1.4rem));height:min(580px,calc(100vh - 9rem));display:flex;flex-direction:column;background:var(--bg2);border:1px solid rgba(255,255,255,.1);border-radius:22px;overflow:hidden;box-shadow:0 40px 90px -20px rgba(0,0,0,.8);transform-origin:100% 100%;animation:botin .28s cubic-bezier(.2,.9,.3,1.2);color:#f3ece4}
+.bot-panel[hidden]{display:none}
+@keyframes botin{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+.bot-head{display:flex;align-items:center;gap:.75rem;padding:.9rem 1rem;background:linear-gradient(120deg,#2a1a12,#1a1310);border-bottom:1px solid rgba(255,160,72,.25)}
+.bot-head>div{flex:1}.bot-head b{display:block;font-size:.98rem}.bot-head small{opacity:.7;font-size:.74rem}
+.bot-av{width:40px;height:40px;border-radius:12px;overflow:hidden;flex:none;background:#000}
+.bot-av img{width:100%;height:100%;object-fit:cover}
+.bot-reset{border:0;background:rgba(255,255,255,.08);color:#f3ece4;width:34px;height:34px;border-radius:10px;cursor:pointer;display:grid;place-items:center}
+.bot-reset svg,.bot-in svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bot-log{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem;background:var(--bg)}
+.bm{max-width:86%;padding:.65rem .85rem;border-radius:16px;font-size:.88rem;line-height:1.5;animation:botin .22s ease-out}
+.bm.b{align-self:flex-start;background:var(--bg3);border:1px solid rgba(255,255,255,.07);border-bottom-left-radius:6px}
+.bm.u{align-self:flex-end;background:linear-gradient(120deg,var(--ember),var(--ember2));color:#fff;border-bottom-right-radius:6px}
+.bm.warn{background:#3a1712;border-color:rgba(255,106,43,.45)}
+.bm b{color:var(--gold)}.bm.u b{color:#fff}
+.bm a{color:var(--ember2)}
+.bm .acts{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.55rem}
+.bm .acts a{font-size:.78rem;font-weight:700;text-decoration:none;color:#f3ece4;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:.35rem .75rem}
+.bm .acts a.hot{background:linear-gradient(120deg,var(--ember),var(--ember2));border-color:transparent;color:#fff}
+.bm.typing{display:flex;gap:4px;padding:.8rem .9rem}
+.bm.typing i{width:7px;height:7px;border-radius:50%;background:#8a7d72;animation:bdot 1s infinite}
+.bm.typing i:nth-child(2){animation-delay:.15s}.bm.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bdot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.bot-chips{display:flex;gap:.4rem;overflow-x:auto;padding:.6rem .8rem;border-top:1px solid rgba(255,255,255,.07);background:var(--bg2);scrollbar-width:none}
+.bot-chips::-webkit-scrollbar{display:none}
+.bot-chips button{flex:none;border:1px solid rgba(255,255,255,.14);background:transparent;color:#f3ece4;font:inherit;font-size:.78rem;font-weight:600;padding:.4rem .75rem;border-radius:999px;cursor:pointer}
+.bot-chips button:hover{border-color:var(--ember2);color:var(--ember2)}
+.bot-in{display:flex;gap:.5rem;padding:.6rem .8rem .3rem;background:var(--bg2)}
+.bot-in input{flex:1;min-width:0;border:1.5px solid rgba(255,255,255,.14);border-radius:12px;padding:.7rem .85rem;font:inherit;font-size:.9rem;background:var(--bg);color:#f3ece4}
+.bot-in input:focus{outline:none;border-color:var(--ember2)}
+.bot-in button{flex:none;width:44px;border:0;border-radius:12px;background:linear-gradient(120deg,var(--ember),var(--ember2));color:#fff;cursor:pointer;display:grid;place-items:center}
+.bot-foot{margin:0;padding:.2rem .9rem .7rem;font-size:.68rem;color:#8a7d72;text-align:center;background:var(--bg2)}
+@media (max-width:980px){
+  .bot-fab{bottom:calc(5.6rem + env(safe-area-inset-bottom));right:1rem;width:54px;height:54px}
+  .bot-panel{right:.7rem;left:.7rem;width:auto;bottom:calc(10rem + env(safe-area-inset-bottom));height:min(560px,calc(100vh - 13rem))}
+}
+@media print{.bot-fab,.bot-panel{display:none}}
+
+/* lake now */
+.lakenow{margin-top:2rem;border:1px solid rgba(70,179,194,.35);border-radius:20px;padding:1.1rem 1.2rem;background:linear-gradient(135deg,rgba(70,179,194,.12),rgba(255,106,43,.06))}
+.ln-head{display:flex;align-items:center;gap:.55rem;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--lake);font-weight:700}
+.ln-dot{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:lnp 2s infinite}
+@keyframes lnp{to{box-shadow:0 0 0 10px rgba(61,220,132,0)}}
+.ln-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.8rem;margin-top:.9rem}
+.ln-tile{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;padding:.85rem .95rem;display:grid;gap:.15rem}
+.ln-tile[hidden]{display:none}
+.ln-tile i{font-style:normal;font-size:1.3rem}
+.ln-tile b{font-family:Anton;font-weight:400;font-size:1.7rem;line-height:1.1;letter-spacing:.01em}
+.ln-tile span{color:var(--muted);font-size:.84rem;line-height:1.35}
+/* gives back */
+.giveback{background:radial-gradient(800px 400px at 85% 30%,rgba(255,106,43,.12),transparent 60%),var(--bg2)}
+.gb-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3.5rem;align-items:center}
+.gb-quote{position:relative;margin:0;padding:2.4rem 2.2rem;border-radius:26px;background:linear-gradient(150deg,#2a1a12,#171210);border:1px solid rgba(255,160,72,.28);box-shadow:0 40px 80px -30px rgba(0,0,0,.8);overflow:hidden}
+.gb-note{position:absolute;right:-.2rem;top:-2.6rem;font-size:11rem;line-height:1;color:rgba(255,160,72,.09);pointer-events:none}
+.gb-quote blockquote{margin:0;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.25;color:var(--gold)}
+.gb-quote figcaption{margin-top:1.4rem;display:grid;gap:.15rem}
+.gb-quote figcaption span{color:var(--muted);font-size:.88rem}
+.gb-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
+.gb-tags span{font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.4rem .75rem;border-radius:999px;border:1px solid rgba(255,255,255,.14);color:#f3ece4}
+@media (max-width:980px){.gb-grid{grid-template-columns:1fr;gap:2rem}}
+.next-up{margin:-.4rem 0 1.4rem;color:var(--muted);font-size:.98rem}.next-up b{color:var(--cream)}.next-up .lv{display:inline-block;margin-right:.5rem;font-size:.68rem;font-weight:800;letter-spacing:.14em;padding:.25rem .55rem;border-radius:999px;background:var(--ember);color:#fff;vertical-align:middle}
+.nav{top:var(--demoH,30px)}.nav.scrolled{top:0}
+</style>
+</head>
+<body>
+<div id="loader"><div class="in"><img src="images/logo-on-the-water.jpg" alt="Jack's Bar-B-Q"><div class="bar"><i></i></div></div></div>
+<div id="progress"></div>
+<div id="glow" aria-hidden="true"></div><div id="dot" aria-hidden="true"></div>
+
+<div class="demo">Proposed new website for Jack's Bar-B-Q by RAND Solutions Corporation · Not the official website</div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Jack's Bar-B-Q home">
+      <img src="images/logo-on-the-water.jpg" alt="Jack's Bar-B-Q on the Water logo">
+      <b>Jack's Bar-B-Q<small>on the Water</small></b>
+    </a>
+    <ul id="links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#day">A Day Here</a></li>
+      <li><a href="#lakeside">Lakeside</a></li>
+      <li><a href="#music">Live Music</a></li>
+      <li><a href="#hours">Hours</a></li>
+      <li><a href="#catering">Catering</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+    <a class="btn btn-ember" href="https://order.toasttab.com/online/jacksbar-b-q" target="_blank" rel="noopener">Order Online</a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="slides" id="slides">
+    <img class="on" src="images/sunset-dining.jpg" alt="Dining room at sunset over Lake Elsinore">
+    <img src="images/fire-pit.jpg" alt="Fire pit with Adirondack chairs on the lakeshore">
+    <img src="images/bbq-platter.jpg" alt="BBQ tray with brisket, pulled pork and sides">
+    <img src="images/exterior-dusk.jpg" alt="Jack's lit up at dusk">
+    <img src="images/dining-view.jpg" alt="Dining room with lake view">
+  </div>
+  <div class="smoke" aria-hidden="true"><i></i><i></i><i></i></div>
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="wrap hero-inner">
+    <h1 class="display rv"><span class="ln"><span class="serif">Smoked low &amp; slow,</span></span><span class="ln"><span>Right on</span></span><span class="ln"><span class="ember-text">the water.</span></span></h1>
+    <p class="lead rv d1">Brisket, ribs and tri-tip off the smoker, 32 beers on tap, six fire pits and live music on the shore of Lake Elsinore.</p>
+    <div class="ctas rv d2">
+      <a class="btn btn-ember" href="https://order.toasttab.com/online/jacksbar-b-q" target="_blank" rel="noopener">Order Online →</a>
+      <a class="btn btn-glass" href="#menu">Explore the Menu</a>
+      <a class="btn btn-glass" href="https://tables.toasttab.com/restaurants/24dd6ba5-0046-43aa-ae67-f21ae869271c/findTime" target="_blank" rel="noopener">Reserve a Table</a>
+    </div>
+    <div class="chips rv d3">
+      <span class="chip"><span class="dot" id="dot"></span><span id="status">Open daily 10am – 10pm</span></span>
+      <span class="chip" id="sunChip" hidden><span id="sunTxt"></span></span>
+      <span class="chip">★ 4.2 · about 1,555 Yelp reviews</span>
+      <span class="chip">🇺🇸 Marine Veteran-Owned</span>
+    </div>
+  </div>
+  <div class="slide-dots" id="sdots"></div>
+  <div class="scroll-cue">Scroll</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>Smoked Brisket</span><span class="s">✦</span><span>Beef Ribs</span><span class="s">✦</span><span>Tri-Tip</span><span class="s">✦</span><span>Akaushi Wagyu</span><span class="s">✦</span><span>32 Taps</span><span class="s">✦</span><span>Six Fire Pits</span><span class="s">✦</span><span>Live Music</span><span class="s">✦</span><span>Lake Views</span><span class="s">✦</span>
+  <span>Smoked Brisket</span><span class="s">✦</span><span>Beef Ribs</span><span class="s">✦</span><span>Tri-Tip</span><span class="s">✦</span><span>Akaushi Wagyu</span><span class="s">✦</span><span>32 Taps</span><span class="s">✦</span><span>Six Fire Pits</span><span class="s">✦</span><span>Live Music</span><span class="s">✦</span><span>Lake Views</span><span class="s">✦</span>
+</div></div>
+
+<div class="marquee alt" aria-hidden="true"><div class="track">
+  <span>Breakfast</span><span class="s">✦</span><span>Lunch</span><span class="s">✦</span><span>Dinner</span><span class="s">✦</span><span>Happy Hour 2–5</span><span class="s">✦</span><span>Catering</span><span class="s">✦</span><span>Events</span><span class="s">✦</span><span>Lake Elsinore</span><span class="s">✦</span>
+  <span>Breakfast</span><span class="s">✦</span><span>Lunch</span><span class="s">✦</span><span>Dinner</span><span class="s">✦</span><span>Happy Hour 2–5</span><span class="s">✦</span><span>Catering</span><span class="s">✦</span><span>Events</span><span class="s">✦</span><span>Lake Elsinore</span><span class="s">✦</span>
+</div></div>
+
+<!-- INTRO -->
+<section>
+  <div class="wrap intro">
+    <div class="rv">
+      <div class="eyebrow">Welcome to Jack's</div>
+      <p class="big" style="margin-top:1.4rem">A lakeside smokehouse where the brisket takes all day, the beer is <em>always cold</em>, and every table comes with a <em>sunset over Lake Elsinore.</em></p>
+      <div class="vet-pill">🇺🇸 Proudly US Marine Veteran-Owned &amp; Operated</div>
+    </div>
+    <div class="stats rv d2">
+      <div class="stat"><b class="ember-text" data-count="32">32</b><span>Beers on tap</span></div>
+      <div class="stat"><b class="ember-text" data-count="6">6</b><span>Fire pits</span></div>
+      <div class="stat"><b class="ember-text" data-count="32">32</b><span>Picnic tables</span></div>
+      <div class="stat"><b class="ember-text" data-count="7">7</b><span>Days a week</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" style="padding-top:0">
+  <div class="wrap">
+    <div class="menu-head">
+      <div class="rv">
+        <div class="eyebrow">From the smoker</div>
+        <h2 class="display sec-title">What's on <span class="ember-text">the pit</span></h2>
+        <p class="sec-sub">Real wood smoke, hours of patience, and a lake view with every plate.</p>
+      </div>
+      <div class="rv d1" style="display:flex;gap:.7rem;flex-wrap:wrap">
+        <a class="btn btn-ember" href="https://order.toasttab.com/online/jacksbar-b-q" target="_blank" rel="noopener">Full Menu</a>
+        <a class="btn btn-glass" href="https://order.toasttab.com/online/jacksbar-b-q" target="_blank" rel="noopener">Order Takeout</a>
+      </div>
+    </div>
+
+    <div class="bento">
+      <article class="card wipe tilt c-xl rv">
+        <img loading="lazy" src="images/bbq-platter.jpg" alt="Brisket, pulled pork and smoked chicken with sides">
+        <span class="tag hot">House Signature</span>
+        <div class="txt"><h3>The BBQ Platter</h3><p>Brisket, pulled pork, smoked chicken, beans, slaw and fries. Bring friends.</p></div>
+      </article>
+      <article class="card wipe tilt c-t rv d1">
+        <img loading="lazy" src="images/bloody-mary.jpg" alt="Loaded Bloody Mary">
+        <span class="tag">Bar</span>
+        <div class="txt"><h3>Smoking Cocktails</h3><p>Loaded Bloody Marys, smoked cocktails and mocktails.</p></div>
+      </article>
+      <article class="card wipe tilt rv d2">
+        <img loading="lazy" src="images/wagyu-burger.jpg" alt="Wagyu burger with fries">
+        <span class="tag">Premium</span>
+        <div class="txt"><h3>Akaushi Wagyu</h3></div>
+      </article>
+      <article class="card wipe tilt rv d2">
+        <img loading="lazy" src="images/fish-tacos.jpg" alt="Fish tacos with a lake view">
+        <div class="txt"><h3>Fish Tacos &amp; Seafood</h3></div>
+      </article>
+      <article class="card wipe tilt c-w rv">
+        <img loading="lazy" src="images/breakfast-chilaquiles.jpg" alt="Chilaquiles topped with a fried egg">
+        <span class="tag">Daily · 10am – 1pm</span>
+        <div class="txt"><h3>Breakfast by the Lake</h3><p>Start the day with coffee and a lake view.</p></div>
+      </article>
+      <article class="card wipe tilt rv d1">
+        <img loading="lazy" src="images/desserts.jpg" alt="Desserts">
+        <div class="txt"><h3>Desserts</h3></div>
+      </article>
+      <article class="card wipe tilt light rv d2">
+        <img loading="lazy" src="images/best-racks.jpg" alt="Best racks in town">
+        <div class="txt"><h3>Pork &amp; Beef Ribs</h3></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- A DAY AT JACK'S -->
+<section class="day" id="day" aria-label="A day at Jack's">
+  <div class="pin" id="pin">
+    <div class="sticky">
+      <div class="head">
+        <div><div class="eyebrow">From sunrise to last call</div><h2 class="display">A day at <span class="ember-text">Jack's</span></h2></div>
+        <div class="clock" id="clock">10:00</div>
+      </div>
+      <div class="rail" id="rail">
+        <article class="panel2" data-time="10:00"><img loading="lazy" src="images/breakfast-chilaquiles.jpg" alt="Chilaquiles with a fried egg"><div class="t"><span class="tm">10am</span><h3>Breakfast on the lake</h3><p>Doors open and breakfast is served until 1pm, every day.</p></div></article>
+        <article class="panel2" data-time="12:30"><img loading="lazy" src="images/fish-tacos.jpg" alt="Fish tacos by the water"><div class="t"><span class="tm">Lunch</span><h3>Lunch with a view</h3><p>Tacos, burgers and plates off the smoker, right by the water.</p></div></article>
+        <article class="panel2" data-time="2:00"><img loading="lazy" src="images/bloody-mary.jpg" alt="Loaded Bloody Mary"><div class="t"><span class="tm">2 – 5pm</span><h3>Happy hour</h3><p>Monday through Thursday, with 32 beers on tap.</p></div></article>
+        <article class="panel2" data-time="5:30"><img loading="lazy" src="images/sunset-dining.jpg" alt="Sunset from the dining room"><div class="t"><span class="tm">Golden hour</span><h3>Sunset over the lake</h3><p>Grab a window seat and watch the sky light up.</p></div></article>
+        <article class="panel2" data-time="6:30"><img loading="lazy" src="images/bar-lake-view.jpg" alt="Stage and bar overlooking the lake"><div class="t"><span class="tm">Fri &amp; Sat 6:30pm</span><h3>Live music</h3><p>Local bands play the patio until 9:30.</p></div></article>
+        <article class="panel2" data-time="9:30"><img loading="lazy" src="images/fire-pit.jpg" alt="Fire pit on the shore"><div class="t"><span class="tm">9:30pm</span><h3>Fire pits &amp; last call</h3><p>One more round by the fire before we close at 10.</p></div></article>
+      </div>
+      <div class="track2"><i id="dayfill"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARALLAX BREAK -->
+<section class="break" aria-label="Fire pits at sunset">
+  <img class="px" loading="lazy" src="images/fire-pit.jpg" alt="">
+  <div class="q rv">
+    <h2 class="display"><span class="serif">Stay for the sunset</span>Smoke. Fire.<br><span class="ember-text">Water.</span></h2>
+  </div>
+</section>
+
+<!-- LAKESIDE -->
+<section id="lakeside">
+  <div class="wrap lake-grid">
+    <div class="mosaic rv">
+      <img loading="lazy" src="images/bar-lake-view.jpg" alt="Indoor dining with lake views">
+      <img loading="lazy" src="images/picnic-tables.jpg" alt="Picnic tables on the shore">
+      <img loading="lazy" src="images/lakeside-building.jpg" alt="Jack's building on the lake">
+    </div>
+    <div class="rv d1">
+      <div class="eyebrow" style="color:var(--lake)">The best seat in town</div>
+      <h2 class="display sec-title">Dinner with<br>a <span style="color:var(--lake)">lake view</span></h2>
+      <p class="sec-sub">Right on Lakeshore Drive, with open views of Lake Elsinore and the hills behind it. Pull up a table, gather round a fire and stay through golden hour.</p>
+      <ul class="feats">
+        <li><b>06</b><div><strong>Fire pits</strong><span>Warm up on cool lake evenings.</span></div></li>
+        <li><b>32</b><div><strong>Picnic tables</strong><span>Room for the whole crew.</span></div></li>
+        <li><b>∞</b><div><strong>Lake &amp; hill views</strong><span>Golden hour over the water, every night.</span></div></li>
+      </ul>
+      <div class="lakenow" id="lakeNow" aria-live="polite">
+        <div class="ln-head"><span class="ln-dot"></span>Right now at the lake</div>
+        <div class="ln-grid">
+          <div class="ln-tile" id="lnWx" hidden><i id="lnWxIco">☀️</i><b id="lnWxT">--°</b><span id="lnWxD">Checking the weather…</span></div>
+          <div class="ln-tile"><i>🌅</i><b id="lnSun">--:--</b><span id="lnSunD">Sunset today</span></div>
+          <div class="ln-tile"><i id="lnFireIco">🔥</i><b id="lnFireT">6 fire pits</b><span id="lnFireD">Gather round on cool lake evenings.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MUSIC -->
+<section id="music" class="music">
+  <div class="wrap music-grid">
+    <div class="rv">
+      <div class="eyebrow">Live on the lake</div>
+      <h2 class="display sec-title">Live music<br><span class="ember-text">every weekend</span></h2>
+      <p class="sec-sub">Local bands and solo acts play the patio every Friday and Saturday night. Come for the brisket and stay for the set.</p>
+      <div class="stage-days">
+        <div><b>Friday</b><span>6:30 – 9:30pm</span></div>
+        <div><b>Saturday</b><span>6:30 – 9:30pm</span></div>
+      </div>
+      <p class="next-up" id="nextUp"></p>
+      <a class="btn btn-ember" href="lineup.html">🎸 Full Lineup</a>
+    </div>
+    <div class="poster-wrap rv d2">
+      <div class="poster wipe"><img loading="lazy" src="images/music-schedule.jpg" alt="Jack's lakeside live music schedule"></div>
+    </div>
+  </div>
+</section>
+
+<!-- GIVES BACK -->
+<section id="giveback" class="giveback">
+  <div class="wrap gb-grid">
+    <div class="rv">
+      <div class="eyebrow">Jack's gives back</div>
+      <h2 class="display sec-title">The power<br>of <span class="ember-text">music</span></h2>
+      <p class="sec-sub">Jack's Bar-B-Q supports the <strong>Music for Young Minds Foundation</strong>, led by CC Thomas Jr. and Raffia Thomas. The foundation provides free music lessons and classes for kids who can't afford them.</p>
+      <p class="sec-sub" style="margin-top:.8rem">You can also catch CC &amp; Raffia live on Jack's stage.</p>
+      <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem">
+        <a class="btn btn-ember" href="foundation.html">About the foundation →</a>
+        <a class="btn btn-glass" href="foundation.html#fundraiser">Read about the fundraiser</a>
+      </div>
+    </div>
+    <figure class="gb-quote rv d2">
+      <span class="gb-note" aria-hidden="true">♪</span>
+      <blockquote>“Bring the gift of free music lessons to as many disadvantaged children as possible.”</blockquote>
+      <figcaption><b>C.C. Thomas Jr.</b><span>On the Music for Young Minds Foundation's mission</span></figcaption>
+      <div class="gb-tags"><span>Free lessons</span><span>Free classes</span><span>Local kids</span></div>
+    </figure>
+  </div>
+</section>
+
+<!-- HOURS -->
+<section id="hours">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">Plan your visit</div>
+      <h2 class="display sec-title">Hours</h2>
+    </div>
+    <div class="hours-grid">
+      <div class="panel rv">
+        <div class="row"><span>Dine-in, every day</span><b>10am – 10pm</b></div>
+        <div class="row"><span>Kitchen &amp; bar last call</span><b>9:30pm</b></div>
+        <div class="row"><span>Takeout</span><b>10am – 9pm daily</b></div>
+        <div class="row"><span>Breakfast</span><b>10am – 1pm daily</b></div>
+        <div class="row"><span>Holidays</span><b>10am – 8pm</b></div>
+      </div>
+      <div class="panel hh rv d2">
+        <div class="eyebrow" style="color:#fff">Happy Hour</div>
+        <div class="display">2 – 5pm</div>
+        <p>Monday through Thursday</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATERING -->
+<section id="catering" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow" style="color:var(--lake)">Feed the whole crew</div>
+      <h2 class="display sec-title">Catering &amp; <span class="ember-text">events</span></h2>
+      <p class="sec-sub">Birthdays, company parties, weddings on the water. Jack's handles the smoke so you don't have to.</p>
+      <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem"><a class="btn btn-ember" href="https://www.toasttab.com/invoice/lead?rx=24dd6ba5-0046-43aa-ae67-f21ae869271c&amp;ot=29cc2d9f-6ec2-4276-a87b-e146fbd2fd83" target="_blank" rel="noopener">Get a Quote for Catering &amp; Events →</a><a class="btn btn-glass" href="tel:+19512456500">Call (951) 245-6500</a></div>
+    </div>
+    <div class="cater">
+      <a class="card wipe tilt rv" href="https://www.toasttab.com/invoice/lead?rx=24dd6ba5-0046-43aa-ae67-f21ae869271c&amp;ot=29cc2d9f-6ec2-4276-a87b-e146fbd2fd83" target="_blank" rel="noopener">
+        <img loading="lazy" src="images/catering-buffet.jpg" alt="Catering trays">
+        <div class="txt"><h3>On-Site Events</h3><p>Our lakeside event space, with views to match.</p><span class="go">Request a quote →</span></div>
+      </a>
+      <a class="card wipe tilt rv d1" href="https://www.toasttab.com/invoice/lead?rx=24dd6ba5-0046-43aa-ae67-f21ae869271c&amp;ot=29cc2d9f-6ec2-4276-a87b-e146fbd2fd83" target="_blank" rel="noopener">
+        <img loading="lazy" src="images/catering-ribs.jpg" alt="Off-site catering spread">
+        <div class="txt"><h3>Off-Site Catering</h3><p>Brisket, ribs, tri-tip and all the sides, delivered to you.</p><span class="go">Request a quote →</span></div>
+      </a>
+      <a class="card wipe tilt rv d2" href="https://www.toasttab.com/jacksbar-b-q/giftcards" target="_blank" rel="noopener">
+        <img loading="lazy" src="images/menu-cover.jpg" alt="Jack's menu cover">
+        <div class="txt"><h3>Gift Cards</h3><p>Online or in store, delivered by email or text.</p><span class="go">Buy a gift card →</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">Life at Jack's</div>
+      <h2 class="display sec-title">Gallery</h2>
+      <p class="sec-sub">Smoke, sunsets and good company. Tap any photo to enlarge it.</p>
+    </div>
+    <div class="gallery" id="gallery-grid">
+      <img loading="lazy" src="images/dining-view.jpg" alt="Dining room with lake view">
+      <img loading="lazy" src="images/bbq-platter.jpg" alt="BBQ platter">
+      <img loading="lazy" src="images/exterior-dusk.jpg" alt="Jack's at dusk">
+      <img loading="lazy" src="images/breakfast-poster.jpg" alt="Breakfast menu poster">
+      <img loading="lazy" src="images/fish-tacos.jpg" alt="Tacos">
+      <img loading="lazy" src="images/sunset-dining.jpg" alt="Dining room at sunset">
+      <img loading="lazy" src="images/bloody-mary.jpg" alt="Bloody Mary">
+      <img loading="lazy" src="images/picnic-tables.jpg" alt="Picnic tables on the shore">
+      <img loading="lazy" src="images/hook-and-cleaver.jpg" alt="Hook and Cleaver Ranch logo">
+      <img loading="lazy" src="images/wagyu-burger.jpg" alt="Wagyu burger">
+      <img loading="lazy" src="images/fire-pit.jpg" alt="Fire pit">
+      <img loading="lazy" src="images/breakfast-chilaquiles.jpg" alt="Breakfast plate">
+      <img loading="lazy" src="images/catering-buffet.jpg" alt="Catering trays">
+      <img loading="lazy" src="images/desserts.jpg" alt="Desserts">
+      <img loading="lazy" src="images/lakeside-building.jpg" alt="Jack's building on the lake">
+      <img loading="lazy" src="images/best-racks.jpg" alt="Best racks in town">
+      <img loading="lazy" src="images/catering-ribs.jpg" alt="Catering spread">
+      <img loading="lazy" src="images/bar-lake-view.jpg" alt="Indoor dining">
+      <img loading="lazy" src="images/menu-cover.jpg" alt="Menu cover">
+      <img loading="lazy" src="images/logo-lake-elsinore.jpg" alt="Jack's Bar-B-Q Lake Elsinore logo">
+    </div>
+      </div>
+</section>
+
+<div class="ribbon" aria-hidden="true"><div class="row"><img loading="lazy" src="images/sunset-dining.jpg" alt=""><img loading="lazy" src="images/bbq-platter.jpg" alt=""><img loading="lazy" src="images/fish-tacos.jpg" alt=""><img loading="lazy" src="images/exterior-dusk.jpg" alt=""><img loading="lazy" src="images/wagyu-burger.jpg" alt=""><img loading="lazy" src="images/fire-pit.jpg" alt=""><img loading="lazy" src="images/sunset-dining.jpg" alt=""><img loading="lazy" src="images/bbq-platter.jpg" alt=""><img loading="lazy" src="images/fish-tacos.jpg" alt=""><img loading="lazy" src="images/exterior-dusk.jpg" alt=""><img loading="lazy" src="images/wagyu-burger.jpg" alt=""><img loading="lazy" src="images/fire-pit.jpg" alt=""></div><div class="row r2"><img loading="lazy" src="images/desserts.jpg" alt=""><img loading="lazy" src="images/dining-view.jpg" alt=""><img loading="lazy" src="images/bloody-mary.jpg" alt=""><img loading="lazy" src="images/picnic-tables.jpg" alt=""><img loading="lazy" src="images/catering-ribs.jpg" alt=""><img loading="lazy" src="images/breakfast-chilaquiles.jpg" alt=""><img loading="lazy" src="images/desserts.jpg" alt=""><img loading="lazy" src="images/dining-view.jpg" alt=""><img loading="lazy" src="images/bloody-mary.jpg" alt=""><img loading="lazy" src="images/picnic-tables.jpg" alt=""><img loading="lazy" src="images/catering-ribs.jpg" alt=""><img loading="lazy" src="images/breakfast-chilaquiles.jpg" alt=""></div></div>
+
+<!-- VETERAN -->
+<section style="padding-top:2rem">
+  <div class="wrap vet">
+    <div class="badge2 rv"><img loading="lazy" src="images/usmc-veteran.jpg" alt="USMC veteran owned and operated"></div>
+    <div class="rv d1">
+      <div class="eyebrow">Semper Fi</div>
+      <blockquote>Owned &amp; operated by a <b>U.S. Marine veteran</b>, serving Lake Elsinore one smoked plate at a time.</blockquote>
+      <a class="btn btn-ember" href="#visit">Come Say Hi</a>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="reviews-box rv">
+      <div class="score ember-text">4.2</div>
+      <div>
+        <div class="stars">★★★★☆</div>
+        <h3 class="display" style="font-size:clamp(1.8rem,3.5vw,2.8rem);margin:.4rem 0">Loved by locals</h3>
+        <p style="color:var(--muted)">From about 1,555 reviews on Yelp.</p>
+      </div>
+      <div class="rv-links">
+        <a class="btn btn-glass" href="https://www.yelp.com/biz/jacks-bar-b-q-lake-elsinore-2" target="_blank" rel="noopener">Read on Yelp</a>
+        <a class="btn btn-glass" href="https://www.google.com/maps/search/?api=1&query=Jack%27s+Bar-B-Q+1604+Lakeshore+Dr+Lake+Elsinore+CA" target="_blank" rel="noopener">Google Reviews</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit" style="background:var(--bg2)">
+  <div class="wrap visit-grid">
+    <div class="rv">
+      <div class="eyebrow">Come hungry</div>
+      <h2 class="display sec-title">Find us on<br><span class="ember-text">Lakeshore</span></h2>
+      <div class="lines">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=1604+Lakeshore+Dr+Lake+Elsinore+CA+92530" target="_blank" rel="noopener"><i>📍</i>1604 Lakeshore Dr, Lake Elsinore, CA 92530</a>
+        <a href="tel:+19512456500"><i>📞</i>951-245-6500</a>
+        <a href="mailto:email@jacksbar-b-q.com"><i>✉️</i>email@jacksbar-b-q.com</a>
+      </div>
+      <div style="display:flex;gap:.7rem;flex-wrap:wrap">
+        <a class="btn btn-ember" href="https://www.google.com/maps/dir/?api=1&destination=1604+Lakeshore+Dr+Lake+Elsinore+CA+92530" target="_blank" rel="noopener">Get Directions</a>
+        <a class="btn btn-glass" href="tel:+19512456500">Call Us</a>
+      </div>
+    </div>
+    <div class="map rv d1">
+      <iframe title="Map to Jack's Bar-B-Q" loading="lazy" src="https://www.google.com/maps?q=1604+Lakeshore+Dr,+Lake+Elsinore,+CA+92530&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="foot-word">Jack's Bar-B-Q · On the Water ·</div>
+  <div class="wrap foot">
+    <div>
+      <div style="color:var(--cream);font-weight:600">Jack's BAR-B-Q LLC</div>
+      <div>1604 Lakeshore Dr · Lake Elsinore, CA 92530</div>
+      <div style="color:var(--gold);margin-top:.4rem">🇺🇸 Proudly US Marine Veteran-Owned</div>
+    </div>
+    <div>
+      <div style="color:var(--cream);font-weight:600">Follow along</div>
+      <div class="socials"><a href="https://www.facebook.com/449441398540120" target="_blank" rel="noopener" aria-label="Facebook">FB</a><a href="https://www.instagram.com/jacksbarbq" target="_blank" rel="noopener" aria-label="Instagram">IG</a><a href="https://www.tiktok.com/@jacksbarbq" target="_blank" rel="noopener" aria-label="TikTok">TT</a><a href="https://www.youtube.com/@Jacksbarbq" target="_blank" rel="noopener" aria-label="YouTube">YT</a></div>
+    </div>
+    <div>© <span id="yr"></span> Jack's BAR-B-Q · Design concept by RAND Solutions Corporation</div>
+  </div>
+</footer>
+
+
+<!-- VIRTUAL ASSISTANT (scripted demo) -->
+<button class="bot-fab" id="botFab" aria-label="Jack's Virtual Assistant" aria-expanded="false" aria-controls="botPanel">
+  <span class="bot-ping"></span>
+  <svg class="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
+  <svg class="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+</button>
+<div class="bot-panel" id="botPanel" role="dialog" aria-label="Jack's Virtual Assistant" hidden>
+  <div class="bot-head">
+    <span class="bot-av"><img src="images/favicon.png" alt=""></span>
+    <div><b>Jack's Virtual Assistant</b><small>Instant answers · Demo</small></div>
+    <button class="bot-reset" id="botReset" title="Start over" aria-label="Start over"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button>
+  </div>
+  <div class="bot-log" id="botLog" aria-live="polite"></div>
+  <div class="bot-chips" id="botChips"></div>
+  <form class="bot-in" id="botForm" autocomplete="off">
+    <input id="botInput" maxlength="200" placeholder="Ask about hours, menu, catering…" aria-label="Your question">
+    <button type="submit" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg></button>
+  </form>
+  <p class="bot-foot">Automated answers from this website. For allergies or special requests, please call us.</p>
+</div>
+<nav class="mbar" aria-label="Quick actions">
+  <a class="btn btn-glass" href="tel:+19512456500">📞 Call</a>
+  <a class="btn btn-glass" href="https://www.google.com/maps/dir/?api=1&destination=1604+Lakeshore+Dr+Lake+Elsinore+CA+92530" target="_blank" rel="noopener">📍 Directions</a>
+  <a class="btn btn-ember" href="https://order.toasttab.com/online/jacksbar-b-q" target="_blank" rel="noopener">Order</a>
+</nav>
+
+<div class="lb" id="lb" role="dialog" aria-label="Photo viewer">
+  <img id="lbimg" alt="">
+  <button class="x" aria-label="Close">✕</button>
+  <button class="pv" aria-label="Previous">‹</button>
+  <button class="nx" aria-label="Next">›</button>
+</div>
+
+<script>
+(function(){
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('#yr').textContent = new Date().getFullYear();
+
+  // Nav: solid on scroll, mobile menu
+  const nav=$('#nav'); const onScroll=()=>nav.classList.toggle('scrolled', scrollY>40);
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  $('#burger').onclick=()=>{$('#links').classList.toggle('open');$('#burger').classList.toggle('x')};
+  $$('#links a').forEach(a=>a.onclick=()=>{$('#links').classList.remove('open');$('#burger').classList.remove('x')});
+
+  // Open / closed (Pacific time, 10am–10pm daily)
+  try{
+    const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
+    const m=(+p.find(x=>x.type==='hour').value%24)*60 + +p.find(x=>x.type==='minute').value, open=m>=600&&m<1320;
+    $('#dot').classList.toggle('closed',!open);
+    $('#status').textContent = open ? 'Open now · until 10pm' : 'Closed now · opens 10am';
+  }catch(e){}
+
+  // Hero slideshow
+  const slides=$$('#slides img'), dots=$('#sdots'); let cur=0;
+  slides.forEach((_,i)=>{const d=document.createElement('i'); if(!i)d.className='on'; dots.appendChild(d)});
+  const di=[...dots.children];
+  if(!reduce) setInterval(()=>{
+    slides[cur].classList.remove('on'); di[cur].classList.remove('on');
+    cur=(cur+1)%slides.length;
+    slides[cur].classList.add('on'); di[cur].classList.add('on');
+  },6000);
+
+  // Ember particles
+  const cv=$('#embers'), cx=cv.getContext('2d'); let W,H,parts=[];
+  const size=()=>{const r=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0)};
+  size(); addEventListener('resize',size);
+  const spawn=()=>({x:Math.random()*W,y:H+10,r:Math.random()*2.2+.6,vy:Math.random()*.9+.4,vx:(Math.random()-.5)*.4,life:0,max:Math.random()*260+180,ph:Math.random()*6});
+  for(let i=0;i<60;i++){const p=spawn();p.y=Math.random()*H;parts.push(p)}
+  function tick(){
+    cx.clearRect(0,0,W,H);
+    for(const p of parts){
+      p.life++; p.y-=p.vy; p.x+=p.vx+Math.sin((p.life+p.ph*40)/40)*.35;
+      const a=Math.max(0,1-p.life/p.max);
+      const g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);
+      g.addColorStop(0,`rgba(255,190,110,${a})`);g.addColorStop(.4,`rgba(255,106,43,${a*.6})`);g.addColorStop(1,'rgba(255,106,43,0)');
+      cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,p.r*4,0,7);cx.fill();
+      if(p.life>p.max||p.y<-20)Object.assign(p,spawn());
+    }
+    requestAnimationFrame(tick);
+  }
+  if(!reduce) tick();
+
+  // Reveal on scroll + counters
+  // Position-based reveal: works for clipped (.wipe) elements and hash jumps
+  const countUp=el=>el.querySelectorAll('[data-count]').forEach(c=>{
+    const end=+c.dataset.count; if(reduce)return; let t0=null;
+    const step=t=>{t0??=t;const k=Math.min(1,(t-t0)/1400);c.textContent=Math.round(end*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  });
+  const reveal=()=>{
+    const vh=innerHeight;
+    $$('.rv:not(.in),.wipe:not(.in)').forEach(el=>{
+      const r=el.getBoundingClientRect();
+      if(r.top<vh*0.9&&r.bottom>0){el.classList.add('in');if(el.classList.contains('rv'))countUp(el);}
+    });
+  };
+  let rq=0;const onRevealScroll=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;reveal();})};
+  addEventListener('scroll',onRevealScroll,{passive:true});addEventListener('resize',onRevealScroll);
+  addEventListener('hashchange',()=>setTimeout(reveal,60));addEventListener('load',reveal);
+  reveal();setTimeout(reveal,300);setTimeout(reveal,1200);
+  setTimeout(()=>$$('.hero .rv').forEach(el=>el.classList.add('in')),150);
+  if(reduce) $('.hero').classList.add('go');
+
+  // Parallax
+  const px=$$('.px');
+  if(!reduce) addEventListener('scroll',()=>px.forEach(img=>{
+    const r=img.parentElement.getBoundingClientRect();
+    if(r.bottom<0||r.top>innerHeight)return;
+    img.style.transform=`translateY(${(r.top/innerHeight)*-12}%)`;
+  }),{passive:true});
+
+
+  // ===== v5 =====
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  // loader
+  const hideLoader=()=>{const l=$('#loader');if(l&&!l.classList.contains('done')){l.classList.add('done');$('.hero').classList.add('go')}};
+  addEventListener('load',()=>setTimeout(hideLoader,reduce?0:900));
+  setTimeout(hideLoader,2600);
+
+  // scroll progress
+  const pg=$('#progress');
+  const prog=()=>{const h=document.documentElement;pg.style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight)||0})`};
+  addEventListener('scroll',prog,{passive:true});
+
+  // cursor glow + dot
+  if(fine&&!reduce){
+    document.body.classList.add('cur');
+    const g=$('#glow'),d=$('#dot');let mx=innerWidth/2,my=innerHeight/2,gx=mx,gy=my;
+    addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;d.style.transform=`translate(${mx}px,${my}px)`});
+    (function loop(){gx+=(mx-gx)*.12;gy+=(my-gy)*.12;g.style.transform=`translate(${gx}px,${gy}px)`;requestAnimationFrame(loop)})();
+    $$('a,button,.card,.gallery img,.mosaic img,.poster').forEach(el=>{el.addEventListener('mouseenter',()=>d.classList.add('big'));el.addEventListener('mouseleave',()=>d.classList.remove('big'))});
+  }
+
+  // wipe reveals
+  // (wipe reveals handled by reveal() above)
+
+  // tilt + glare
+  if(fine&&!reduce) $$('.tilt').forEach(el=>{
+    const gl=document.createElement('span');gl.className='glare';el.appendChild(gl);
+    el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      el.style.transform=`perspective(900px) rotateY(${(x-.5)*8}deg) rotateX(${(.5-y)*8}deg)`;el.style.setProperty('--gx',x*100+'%');el.style.setProperty('--gy',y*100+'%')});
+    el.addEventListener('mouseleave',()=>{el.style.transform=''});
+  });
+
+  // magnetic buttons
+  if(fine&&!reduce) $$('.btn').forEach(b=>{
+    b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});
+    b.addEventListener('mouseleave',()=>{b.style.transform=''});
+  });
+
+  // A day at Jack's: pinned horizontal scroll (desktop), clock follows the panels
+  const pin=$('#pin'),rail=$('#rail'),clock=$('#clock'),fill=$('#dayfill'),panels=$$('.panel2');
+  const desktop=()=>innerWidth>980;
+  const sizeDay=()=>{ if(desktop()){const extra=rail.scrollWidth-innerWidth+innerWidth*.08;pin.style.setProperty('--h',(innerHeight+extra)+'px')} };
+  const dayScroll=()=>{
+    if(desktop()){
+      const r=pin.getBoundingClientRect(),total=pin.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/total));
+      const max=rail.scrollWidth-innerWidth+innerWidth*.08;
+      rail.style.transform=`translateX(${-p*max}px)`;fill.style.transform=`scaleX(${p})`;
+      clock.textContent=panels[Math.min(panels.length-1,Math.round(p*(panels.length-1)))].dataset.time;
+    }
+  };
+  if(!desktop()) rail.addEventListener('scroll',()=>{const i=Math.round(rail.scrollLeft/(rail.scrollWidth-rail.clientWidth||1)*(panels.length-1));clock.textContent=panels[i].dataset.time},{passive:true});
+  sizeDay(); addEventListener('resize',()=>{sizeDay();dayScroll()}); addEventListener('scroll',dayScroll,{passive:true}); addEventListener('load',()=>{sizeDay();dayScroll()});
+
+  // Lightbox with prev / next
+  const lb=$('#lb'), lbi=$('#lbimg'); let set=[], idx=0;
+  const big=src=>src;
+  const show=()=>{lbi.src=big(set[idx].src);lbi.alt=set[idx].alt};
+  $$('.gallery img,.mosaic img,.poster img').forEach(img=>img.addEventListener('click',()=>{
+    set=$$(img.closest('.gallery')?'.gallery img':img.closest('.mosaic')?'.mosaic img':'.poster img');
+    idx=set.indexOf(img); show(); lb.classList.add('open');
+  }));
+  const close=()=>lb.classList.remove('open');
+  lb.querySelector('.x').onclick=close;
+  lb.querySelector('.pv').onclick=e=>{e.stopPropagation();idx=(idx-1+set.length)%set.length;show()};
+  lb.querySelector('.nx').onclick=e=>{e.stopPropagation();idx=(idx+1)%set.length;show()};
+  lb.onclick=e=>{if(e.target===lb)close()};
+  addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;
+    if(e.key==='Escape')close(); if(e.key==='ArrowRight')lb.querySelector('.nx').click(); if(e.key==='ArrowLeft')lb.querySelector('.pv').click()});
+})();
+</script>
+<script data-goatcounter="https://rfigueroa-demos.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+
+<script src="lineup.js"></script>
+<script>
+(()=>{const el=document.getElementById('nextUp');if(!el||!window.jacksShows)return;const s=jacksShows();if(!s.length)return;
+const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles'}).format(new Date());
+const n=Math.round((new Date(s[0].date+'T12:00:00')-new Date(today+'T12:00:00'))/864e5);
+const when=n===0?'Tonight':n===1?'Tomorrow':jacksShowLabel(s[0],{weekday:'long'});
+el.innerHTML='<span class="lv">NEXT UP</span><b>'+s[0].artist.replace(/&/g,'&amp;')+'</b> · '+when+' at 6:30pm';})();
+</script>
+<script>
+// ===== Right now at the lake: sunset (calculated locally) + weather (Open-Meteo, no key) =====
+(()=>{
+const LAT=33.6681,LON=-117.3273,TZ='America/Los_Angeles',rad=Math.PI/180;
+const fmt=d=>d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:TZ});
+function sunset(dayOffset){
+  const p=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(Date.now()+dayOffset*864e5)).split('-').map(Number);
+  const jd=Date.UTC(p[0],p[1]-1,p[2],12)/864e5+2440587.5;
+  const n=Math.round(jd-2451545), Js=n-LON/360;
+  const M=(357.5291+0.98560028*Js)%360, C=1.9148*Math.sin(M*rad)+0.02*Math.sin(2*M*rad)+0.0003*Math.sin(3*M*rad);
+  const L=(M+C+180+102.9372)%360, Jt=2451545+Js+0.0053*Math.sin(M*rad)-0.0069*Math.sin(2*L*rad);
+  const dec=Math.asin(Math.sin(L*rad)*Math.sin(23.4397*rad));
+  const w=Math.acos((Math.sin(-0.833*rad)-Math.sin(LAT*rad)*Math.sin(dec))/(Math.cos(LAT*rad)*Math.cos(dec)))/rad;
+  return new Date((Jt+w/360-2440587.5)*864e5);
+}
+const hourLA=()=>{const p=new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());const g=t=>+p.find(x=>x.type===t).value;return g('hour')%24+g('minute')/60;};
+const isOpen=()=>{const h=hourLA();return h>=10&&h<22;};
+const until=ms=>{const m=Math.round(ms/6e4);return m<60?m+' min':Math.floor(m/60)+'h '+(m%60)+'m';};
+const state={sunset:null,tomorrow:null,temp:null,desc:null};
+function paintSun(){
+  const now=new Date(), s=sunset(0), t=sunset(1); state.sunset=s; state.tomorrow=t;
+  const sunEl=document.getElementById('lnSun'),sunD=document.getElementById('lnSunD'),chip=document.getElementById('sunChip'),chipT=document.getElementById('sunTxt');
+  if(now<s){sunEl.textContent=fmt(s);sunD.textContent='Sunset today · in '+until(s-now)+'. Grab a lakeside table.';
+    if(chip){chipT.textContent='🌅 Sunset today '+fmt(s);chip.hidden=false;}}
+  else{sunEl.textContent=fmt(t);sunD.textContent='Sunset tomorrow. Tonight belongs to the fire pits.';
+    if(chip){chipT.textContent=isOpen()?'🔥 Fire pits & lake views until 10pm':'🌅 Sunset tomorrow '+fmt(t);chip.hidden=false;}}
+}
+const WX=c=>c===0?['Clear','☀️','🌙']:c<=2?['Partly cloudy','⛅','☁️']:c===3?['Overcast','☁️','☁️']:c<=48?['Foggy','🌫️','🌫️']:c<=57?['Drizzle','🌦️','🌧️']:c<=67?['Rain','🌧️','🌧️']:c<=77?['Snow','🌨️','🌨️']:c<=82?['Showers','🌦️','🌧️']:['Thunderstorms','⛈️','⛈️'];
+function paintFire(){
+  const ico=document.getElementById('lnFireIco'),T=document.getElementById('lnFireT'),D=document.getElementById('lnFireD');
+  const after=state.sunset&&new Date()>=state.sunset, t=state.temp;
+  if(state.desc&&/Rain|Showers|Thunder|Drizzle/.test(state.desc)){ico.textContent='🪟';T.textContent='Window seats';D.textContent='Wet outside? The lake view is just as good from the dining room.';}
+  else if(t!=null&&t<62){ico.textContent='🔥';T.textContent='Fire pit weather';D.textContent=`It's ${t}° out. Warm up at one of our 6 fire pits.`;}
+  else if(after){ico.textContent='🔥';T.textContent='6 fire pits';D.textContent='Gather round after sunset, open until 10pm.';}
+  else if(t!=null){ico.textContent='🍺';T.textContent='Patio weather';D.textContent='Grab a picnic table by the water. 32 beers on tap.';}
+}
+paintSun();paintFire();
+fetch(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,weather_code,is_day,wind_speed_10m&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=${encodeURIComponent(TZ)}`)
+ .then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+   const c=d.current,w=WX(c.weather_code);state.temp=Math.round(c.temperature_2m);state.desc=w[0];
+   document.getElementById('lnWxIco').textContent=c.is_day?w[1]:w[2];
+   document.getElementById('lnWxT').textContent=state.temp+'°F';
+   document.getElementById('lnWxD').textContent=w[0]+(c.wind_speed_10m>=12?' · breezy, '+Math.round(c.wind_speed_10m)+' mph wind':' on Lake Elsinore');
+   document.getElementById('lnWx').hidden=false;paintFire();
+ }).catch(()=>{});
+setInterval(()=>{paintSun();paintFire();},60000);
+window.lakeNow={state,sunset,fmt};
+})();
+</script>
+<script>
+// ===== Jack's Virtual Assistant (scripted demo: fixed answers from this site, no AI, nothing is sent anywhere) =====
+(()=>{
+const $=s=>document.querySelector(s);
+const fab=$('#botFab'),panel=$('#botPanel'),log=$('#botLog'),chips=$('#botChips'),form=$('#botForm'),input=$('#botInput');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ');
+const ORDER='https://order.toasttab.com/online/jacksbar-b-q',RES='https://tables.toasttab.com/restaurants/24dd6ba5-0046-43aa-ae67-f21ae869271c/findTime',
+      LEAD='https://www.toasttab.com/invoice/lead?rx=24dd6ba5-0046-43aa-ae67-f21ae869271c&ot=29cc2d9f-6ec2-4276-a87b-e146fbd2fd83',
+      GIFT='https://www.toasttab.com/jacksbar-b-q/giftcards',DIR='https://www.google.com/maps/dir/?api=1&destination=1604+Lakeshore+Dr+Lake+Elsinore+CA+92530';
+const TEL='<a href="tel:+19512456500">(951) 245-6500</a>';
+const CALL=['Call us','tel:+19512456500'];
+const I=[
+ {id:'allergy',k:['allergy','allergies','allergic','gluten','celiac','peanut','nut','nuts','dairy','lactose','shellfish','vegan','vegetarian','ingredients','sesame','soy'],
+  a:'For allergies and dietary needs, please call us at '+TEL+' or ask your server. Our team can tell you exactly what’s in each dish and how it’s prepared.',x:[CALL],warn:1},
+ {id:'hours',k:['hours','open','close','closing','closed','today','tonight','what time','when','holiday','holidays','christmas','thanksgiving','sunday','monday','weekend','last call','late'],
+  a:'We’re open <b>every day, 10am – 10pm</b>.<br>• Kitchen & bar last call: 9:30pm<br>• Takeout: 10am – 9pm<br>• Breakfast: 10am – 1pm<br>• Holidays: 10am – 8pm',x:[['See hours','#hours'],CALL]},
+ {id:'breakfast',k:['breakfast','brunch','morning','chilaquiles','coffee','eggs'],
+  a:'Breakfast is served <b>daily from 10am to 1pm</b>, with coffee and a lake view. Chilaquiles are a local favorite.',x:[['Order online',ORDER,'hot']]},
+ {id:'happy',k:['happy hour','happy','specials','special','deal','deals','discount'],
+  a:'Happy hour is <b>2 – 5pm, Monday through Thursday</b>, with 32 beers on tap.',x:[['See hours','#hours']]},
+ {id:'music',k:['music','live','band','bands','concert','show','shows','lineup','line up','entertainment','dj','playing','who is playing','whos playing','this weekend','performing','singer'],
+  a:()=>{const s=window.jacksShows?jacksShows():[];let m='Live music plays on the patio <b>every Friday and Saturday, 6:30 – 9:30pm</b>.';
+    if(s.length){m+='<br>Next up: <b>'+s[0].artist+'</b> on '+jacksShowLabel(s[0],{weekday:'long'})+(s[1]?', then <b>'+s[1].artist+'</b> on '+jacksShowLabel(s[1],{weekday:'long'}):'')+'.';const far=(new Date(s[0].date+'T12:00:00')-Date.now())>7*864e5;if(far)m+=' For this weekend\u2019s act, give us a call at (951) 245-6500.';}
+    return m;},x:[['Full lineup','lineup.html','hot'],['Reserve a table',RES]]},
+ {id:'menu',k:['menu','food','eat','dish','dishes','brisket','ribs','rib','tri tip','tritip','pulled pork','chicken','platter','burger','wagyu','tacos','fish','seafood','dessert','desserts','sides','kids','price','prices','cost','bbq','barbecue'],
+  a:'Off the smoker: <b>brisket, pork & beef ribs, tri-tip, pulled pork and smoked chicken</b>. The house favorite is the BBQ Platter, built for sharing. There’s also the Akaushi Wagyu burger, fish tacos & seafood, breakfast and desserts. Current items and prices are on the online menu.',x:[['Full menu & prices',ORDER,'hot'],['Highlights','#menu']]},
+ {id:'drinks',k:['drink','drinks','beer','beers','tap','bar','cocktail','cocktails','bloody mary','mocktail','wine','margarita','alcohol'],
+  a:'The bar pours <b>32 beers on tap</b>, loaded Bloody Marys, smoked cocktails and mocktails. Happy hour runs 2 – 5pm, Monday through Thursday.',x:[['See the menu','#menu']]},
+ {id:'order',k:['order','takeout','take out','to go','pickup','pick up','delivery','deliver','online'],
+  a:'You can order <b>takeout online</b> from 10am to 9pm daily, or call us to place an order.',x:[['Order online',ORDER,'hot'],CALL]},
+ {id:'reserve',k:['reserve','reservation','reservations','book','booking','table','tables','party of','wait','waitlist'],
+  a:'You can reserve a table online through Toast Tables. For big groups, give us a call so we can plan ahead.',x:[['Reserve a table',RES,'hot'],CALL]},
+ {id:'catering',k:['catering','cater','event','events','party','parties','birthday','wedding','company','corporate','private','group','groups','rehearsal','graduation'],
+  a:'We do <b>on-site events</b> in our lakeside space and <b>off-site catering</b>: brisket, ribs, tri-tip and all the sides, delivered to you. Send a quick inquiry and a manager will contact you about the details.',x:[['Get a catering quote',LEAD,'hot'],CALL]},
+ {id:'gift',k:['gift','gift card','giftcard','gift cards','certificate'],
+  a:'Gift cards are available online or in store, delivered by email or text.',x:[['Buy a gift card',GIFT,'hot']]},
+ {id:'lake',k:['view','views','lake','sunset','patio','outdoor','outside','fire pit','fire pits','firepit','picnic','seating','scenic'],
+  a:'We’re right on Lakeshore Drive with open views of Lake Elsinore and the hills. There are <b>6 fire pits</b>, 32 picnic tables, and golden hour over the water every night.',x:[['Lakeside','#lakeside']]},
+ {id:'where',k:['where','address','location','located','directions','find','map','parking','park','how to get'],
+  a:'We’re at <b>1604 Lakeshore Dr, Lake Elsinore, CA 92530</b>, right on the water. For parking questions, give us a call.',x:[['Get directions',DIR,'hot'],CALL]},
+ {id:'contact',k:['contact','phone','call','number','email','reach','talk','someone','manager'],
+  a:'📞 '+TEL+'<br>✉️ <a href="mailto:email@jacksbar-b-q.com">email@jacksbar-b-q.com</a><br>📍 1604 Lakeshore Dr, Lake Elsinore, CA 92530',x:[CALL]},
+ {id:'about',k:['about','owner','owned','veteran','marine','military','history','who'],
+  a:'Jack’s is <b>proudly US Marine veteran-owned</b>, serving smoked BBQ, cold beer and live music on the shore of Lake Elsinore.',x:[['A day at Jack’s','#day']]},
+ {id:'pets',k:['dog','dogs','pet','pets','dog friendly','pet friendly'],
+  a:'I don’t have our pet policy on hand. Please call '+TEL+' and our team will let you know.',x:[CALL]},
+ {id:'sunset',k:['sunset','sun set','golden hour','sundown','weather','temperature','temp','cold','hot','warm','rain','raining','windy','wind','chilly'],
+  a:()=>{const L=window.lakeNow;if(!L)return 'We’re open until 10pm with lake views and 6 fire pits.';const s=L.state,now=new Date();
+    let m=now<s.sunset?'🌅 Sunset today is at <b>'+L.fmt(s.sunset)+'</b>. Grab a lakeside table and watch it over the water.':'🌅 The sun already set today. Tomorrow’s sunset is at <b>'+L.fmt(s.tomorrow)+'</b>.';
+    if(s.temp!=null)m+='<br>Right now it’s <b>'+s.temp+'°F</b> and '+s.desc.toLowerCase()+' at the lake'+(s.temp<62?'. Fire pit weather!':'.');
+    return m;},x:[['Lake views','#lakeside']]},
+ {id:'giveback',k:['charity','scholarship','scholarships','foundation','donate','donation','fundraiser','give back','gives back','music lessons','young minds','community','nonprofit'],
+  a:'Jack’s supports the <b>Music for Young Minds Foundation</b>, led by CC Thomas Jr. and Raffia Thomas. It provides free music lessons and classes for kids who can’t afford them.',x:[['Learn more','#giveback'],['About the foundation','foundation.html']]},
+ {id:'hi',k:['hi','hello','hey','hola','good morning','good afternoon','good evening','howdy'],
+  a:'Hey there! What can I help you with? Pick a topic below or type a question.'},
+ {id:'thanks',k:['thanks','thank you','thx','great','awesome','perfect','ok','okay','cool'],
+  a:'Anytime! Hope to see you on the lake. 🔥'}
+];
+const HI='Hi! 👋 I’m Jack’s virtual assistant. Ask me about hours, the menu, live music, reservations or catering.';
+const FALLBACK='I don’t have that answer, but our team does. Call us at '+TEL+' or email <a href="mailto:email@jacksbar-b-q.com">email@jacksbar-b-q.com</a>.';
+const CH=[['Hours','hours'],['Menu','menu'],['Order online','order'],['Reserve','reserve'],['Catering','catering'],['Live music','music'],['Happy hour','happy'],['Directions','where']];
+function match(text){
+  const t=' '+norm(text)+' ';let best=null,score=0;
+  for(const it of I){let s=0;for(const k of it.k){if(t.includes(' '+k+' ')||(k.length>5&&t.includes(k)))s+=k.split(' ').length;}
+    if(it.id==='allergy'&&s)return it; if(it.id==='sunset'&&/sunset|sundown|golden hour|sun set/.test(t))s+=3; if(it.id==='giveback'&&s)s+=1; if(s>score){score=s;best=it;}}
+  return best;
+}
+function bubble(html,who,cls){const d=document.createElement('div');d.className='bm '+who+(cls?' '+cls:'');d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
+function acts(it){if(!it.x)return'';return '<div class="acts">'+it.x.map(a=>{const ext=/^https?:/.test(a[1]);
+  return `<a href="${a[1].replace(/&/g,'&amp;')}"${ext?' target="_blank" rel="noopener"':''} class="${a[2]||''}" ${a[1].startsWith('#')?'data-go="'+a[1]+'"':''}>${a[0]}</a>`}).join('')+'</div>';}
+function reply(it){const ty=bubble('<i></i><i></i><i></i>','b','typing');
+  setTimeout(()=>{ty.remove();bubble(it?(typeof it.a==='function'?it.a():it.a)+acts(it):FALLBACK+acts({x:[CALL]}),'b',it&&it.warn?'warn':'');},500+Math.random()*350);}
+function ask(text){text=text.trim();if(!text)return;bubble(text.replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])),'u');reply(match(text));}
+function start(){log.innerHTML='';bubble(HI,'b');}
+chips.innerHTML=CH.map(c=>`<button type="button" data-i="${c[1]}">${c[0]}</button>`).join('');
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bubble(b.textContent,'u');reply(I.find(x=>x.id===b.dataset.i));});
+form.addEventListener('submit',e=>{e.preventDefault();ask(input.value);input.value='';});
+log.addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(!a)return;e.preventDefault();
+  const tgt=document.querySelector(a.dataset.go);if(tgt){if(innerWidth<=980)toggle(false);tgt.scrollIntoView({behavior:'smooth',block:'start'});}});
+function toggle(open){panel.hidden=!open;fab.classList.toggle('open',open);fab.classList.add('seen');fab.setAttribute('aria-expanded',open);
+  if(open){if(!log.children.length)start();if(innerWidth>980)setTimeout(()=>input.focus(),200);}}
+fab.addEventListener('click',()=>toggle(panel.hidden));
+$('#botReset').addEventListener('click',start);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)toggle(false);});
+window.jacksBot={ask,match,toggle};
+})();
+</script>
+<script>(()=>{const d=document.querySelector('.demo');const set=()=>document.documentElement.style.setProperty('--demoH',(d?d.offsetHeight:0)+'px');set();addEventListener('resize',set);})();</script>
+</body>
+</html>

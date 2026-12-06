@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d0b0a">
+<title>Live Music Lineup · Jack's Bar-B-Q on the Water (Design Concept)</title>
+<meta name="description" content="Live music every Friday and Saturday, 6:30 – 9:30pm, on the patio at Jack's Bar-B-Q, Lake Elsinore.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rfigueroa-wolf359.github.io/jacksbar/lineup.html">
+<meta property="og:title" content="Live music lineup · Jack's Bar-B-Q on the Water">
+<meta property="og:description" content="Live music every Friday and Saturday, 6:30 – 9:30pm, on the patio at Jack's Bar-B-Q, Lake Elsinore.">
+<meta property="og:image" content="https://rfigueroa-wolf359.github.io/jacksbar/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0b0a; --bg2:#151210; --bg3:#1f1a17;
+  --ember:#ff6a2b; --ember2:#ffa048; --gold:#f5c16c; --lake:#46b3c2;
+  --cream:#f6eee2; --muted:#a99c8f; --line:rgba(255,255,255,.09);
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{width:min(1240px,92%);margin-inline:auto}
+.display{font-family:Anton,Impact,sans-serif;text-transform:uppercase;line-height:.92;letter-spacing:.005em;font-weight:400}
+.serif{font-family:"Playfair Display",Georgia,serif;font-style:italic;text-transform:none;letter-spacing:0}
+.ember-text{background:linear-gradient(100deg,var(--gold) 0%,var(--ember2) 40%,var(--ember) 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-flex;align-items:center;gap:.7rem;text-transform:uppercase;letter-spacing:.28em;font-size:.72rem;font-weight:700;color:var(--ember2)}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.sec-title{font-size:clamp(2.8rem,7vw,5.6rem);margin:.8rem 0 1.2rem}
+.sec-sub{color:var(--muted);max-width:560px;font-size:1.05rem}
+section{padding:clamp(5rem,10vw,8.5rem) 0;position:relative}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:1rem 1.6rem;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-ember{background:linear-gradient(120deg,var(--ember),var(--ember2));color:#fff;box-shadow:0 10px 30px -6px rgba(255,106,43,.6)}
+.btn-ember:hover{box-shadow:0 16px 40px -6px rgba(255,106,43,.8)}
+.btn-glass{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn-glass:hover{background:rgba(255,255,255,.16)}
+
+/* demo ribbon */
+.demo{position:relative;z-index:70;background:var(--gold);color:#2a1a0a;text-align:center;font-size:.76rem;font-weight:600;padding:.4rem 1rem}
+
+/* nav */
+.nav{position:fixed;left:0;right:0;top:30px;z-index:60;transition:background .35s,top .35s,box-shadow .35s}
+.nav.scrolled{top:0;background:rgba(13,11,10,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+.logo img{width:50px;height:50px;border-radius:12px;object-fit:cover;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+.logo b{font-family:Anton;font-weight:400;font-size:1.35rem;letter-spacing:.03em;text-transform:uppercase;line-height:1}
+.logo b small{display:block;font-family:"Playfair Display";font-style:italic;font-size:.85rem;text-transform:none;color:var(--gold);letter-spacing:0;margin-top:2px}
+.nav ul{display:flex;gap:2rem;list-style:none;font-size:.9rem;font-weight:500}
+.nav ul a{text-decoration:none;opacity:.82;position:relative;padding:.3rem 0}
+.nav ul a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--ember);transition:width .25s}
+.nav ul a:hover{opacity:1}.nav ul a:hover::after{width:100%}
+.burger{display:none;background:none;border:0;cursor:pointer;width:44px;height:44px;position:relative}
+.burger span{position:absolute;left:10px;right:10px;height:2px;background:#fff;transition:.3s}
+.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:26px}
+.burger.x span:nth-child(1){top:21px;transform:rotate(45deg)}.burger.x span:nth-child(2){top:21px;transform:rotate(-45deg)}
+
+footer{border-top:1px solid var(--line);padding:4rem 0 7rem;overflow:hidden}
+.foot-word{font-family:Anton;text-transform:uppercase;font-size:clamp(4rem,17vw,15rem);line-height:.85;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.14);white-space:nowrap;margin-bottom:2.5rem}
+.foot{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;color:var(--muted);font-size:.92rem}
+.socials{display:flex;gap:.6rem;margin-top:.8rem}
+.socials a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);text-decoration:none;font-size:.75rem;font-weight:700;color:var(--cream);transition:.2s}
+.socials a:hover{background:var(--ember);border-color:var(--ember)}
+
+
+.nav{top:30px}
+@media (max-width:980px){.nav ul,.nav .btn-ember{display:none}.burger{display:block}
+ .nav ul.open{display:flex;flex-direction:column;position:fixed;inset:76px 0 auto 0;background:rgba(13,11,10,.97);padding:2rem 6%;gap:1.4rem;font-size:1.3rem;border-bottom:1px solid var(--line)}}
+.page-hero{padding:calc(106px + 4rem) 0 3rem;background:radial-gradient(900px 420px at 80% 0%,rgba(255,106,43,.16),transparent 60%),radial-gradient(700px 380px at 0% 30%,rgba(70,179,194,.10),transparent 60%)}
+.crumb{font-size:.85rem;color:var(--muted);margin-bottom:1.4rem}.crumb a{color:var(--ember2);text-decoration:none}
+.page-hero .sec-title{font-size:clamp(3rem,8vw,6.2rem)}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem}
+.foot a{color:var(--cream)}
+
+
+.next{display:grid;grid-template-columns:auto 1fr auto;gap:1.6rem;align-items:center;margin-top:2.4rem;padding:1.6rem 1.8rem;border-radius:24px;background:linear-gradient(120deg,#2a1a12,#1a1310);border:1px solid rgba(255,160,72,.35);box-shadow:0 30px 70px -30px rgba(255,106,43,.45)}
+.next .when{font-family:Anton;text-transform:uppercase;font-size:1rem;letter-spacing:.08em;color:var(--ember2)}
+.next .who{font-family:Anton;text-transform:uppercase;font-size:clamp(2.2rem,5vw,3.6rem);line-height:1}
+.next .meta{color:var(--muted);margin-top:.4rem}
+.badge{justify-self:start;font-family:Anton;font-size:.9rem;text-transform:uppercase;letter-spacing:.12em;padding:.6rem 1rem;border-radius:999px;background:var(--ember);color:#fff;white-space:nowrap}
+.month{margin-top:3.2rem}
+.month h2{font-family:Anton;font-weight:400;text-transform:uppercase;font-size:1.6rem;letter-spacing:.06em;color:var(--gold);padding-bottom:.8rem;border-bottom:1px solid var(--line)}
+.show{display:grid;grid-template-columns:84px 1fr auto;gap:1.2rem;align-items:center;padding:1rem 0;border-bottom:1px solid var(--line)}
+.dt{width:72px;height:72px;border-radius:16px;background:var(--bg3);border:1px solid var(--line);display:grid;place-items:center;text-align:center;line-height:1}
+.dt small{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.dt b{font-family:Anton;font-weight:400;font-size:1.9rem}
+.show .a{font-size:1.2rem;font-weight:700}
+.show .t{color:var(--muted);font-size:.92rem}
+.show .tag{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.35rem .7rem;border-radius:999px;border:1px solid rgba(255,255,255,.14);white-space:nowrap}
+.show.hot .tag{background:var(--ember);border-color:var(--ember);color:#fff}
+.show.cc .a::after{content:"♪ Music for Young Minds";margin-left:.6rem;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);vertical-align:middle}
+.note{margin-top:2.2rem;color:var(--muted);font-size:.9rem}
+@media (max-width:640px){.next{grid-template-columns:1fr;gap:.8rem}.show{grid-template-columns:72px 1fr}.show .tag{grid-column:2;justify-self:start}.show.cc .a::after{display:block;margin:.2rem 0 0}}
+
+.nav{top:var(--demoH,30px)}.nav.scrolled{top:0}
+</style>
+</head>
+<body>
+<div class="demo">Proposed new website for Jack's Bar-B-Q by RAND Solutions Corporation · Not the official website</div>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Jack's Bar-B-Q home">
+      <img src="images/logo-on-the-water.jpg" alt="Jack's Bar-B-Q on the Water logo">
+      <b>Jack's Bar-B-Q<small>on the Water</small></b>
+    </a>
+    <ul id="links"><li><a href="index.html#menu">Menu</a></li><li><a href="index.html#day">A Day Here</a></li><li><a href="index.html#lakeside">Lakeside</a></li><li><a href="lineup.html" aria-current=page style=opacity:1;color:var(--ember2)>Live Music</a></li><li><a href="index.html#hours">Hours</a></li><li><a href="index.html#catering">Catering</a></li><li><a href="foundation.html">Gives Back</a></li><li><a href="index.html#visit">Visit</a></li></ul>
+    <a class="btn btn-ember" href="https://order.toasttab.com/online/jacksbar-b-q" target="_blank" rel="noopener">Order Online</a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+<main>
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Home</a> · Live Music</div>
+    <div class="eyebrow">Live on the lake</div>
+    <h1 class="display sec-title">The <span class="ember-text">lineup</span></h1>
+    <p class="sec-sub">Local bands and solo acts play the patio every <b style="color:var(--cream)">Friday and Saturday, 6:30 – 9:30pm</b>. Come for the brisket and stay for the set.</p>
+    <div id="next"></div>
+    <div class="btns">
+      <a class="btn btn-ember" href="https://tables.toasttab.com/restaurants/24dd6ba5-0046-43aa-ae67-f21ae869271c/findTime" target="_blank" rel="noopener">Reserve a table</a>
+      <a class="btn btn-glass" href="tel:+19512456500">Call (951) 245-6500</a>
+    </div>
+  </div>
+</section>
+<section style="padding-top:1rem">
+  <div class="wrap" id="months"></div>
+  <div class="wrap"><p class="note">Schedule from Jack's current lineup and subject to change. Call to confirm before you head out.</p></div>
+</section>
+</main>
+<footer>
+  <div class="foot-word">Jack's Bar-B-Q · On the Water ·</div>
+  <div class="wrap foot">
+    <div>
+      <div style="color:var(--cream);font-weight:600">Jack's BAR-B-Q LLC</div>
+      <div>1604 Lakeshore Dr · Lake Elsinore, CA 92530</div>
+      <div style="color:var(--gold);margin-top:.4rem">🇺🇸 Proudly US Marine Veteran-Owned</div>
+    </div>
+    <div>
+      <div style="color:var(--cream);font-weight:600">Follow along</div>
+      <div class="socials"><a href="https://www.facebook.com/449441398540120" target="_blank" rel="noopener" aria-label="Facebook">FB</a><a href="https://www.instagram.com/jacksbarbq" target="_blank" rel="noopener" aria-label="Instagram">IG</a><a href="https://www.tiktok.com/@jacksbarbq" target="_blank" rel="noopener" aria-label="TikTok">TT</a><a href="https://www.youtube.com/@Jacksbarbq" target="_blank" rel="noopener" aria-label="YouTube">YT</a></div>
+    </div>
+    <div>© <span id="yr"></span> Jack's BAR-B-Q · Design concept by RAND Solutions Corporation</div>
+  </div>
+</footer>
+<script src="lineup.js"></script>
+<script>
+(()=>{const shows=jacksShows(),tz='America/Los_Angeles';
+const today=new Intl.DateTimeFormat('en-CA',{timeZone:tz}).format(new Date());
+const days=d=>Math.round((new Date(d+'T12:00:00')-new Date(today+'T12:00:00'))/864e5);
+const rel=d=>{const n=days(d);return n===0?'Tonight':n===1?'Tomorrow':n<7?'This '+new Date(d+'T12:00:00').toLocaleDateString('en-US',{weekday:'long'}):null};
+const esc=s=>s.replace(/&/g,'&amp;');
+if(!shows.length){document.getElementById('months').innerHTML='<p class="sec-sub">The next lineup is coming soon. Follow Jack\'s on Instagram or call (951) 245-6500 for this weekend\'s music.</p>';return;}
+const n=shows[0];
+document.getElementById('next').innerHTML=`<div class="next"><div class="badge">Next up</div><div><div class="when">${rel(n.date)||jacksShowLabel(n,{weekday:'long'})} · 6:30pm</div><div class="who">${esc(n.artist)}</div><div class="meta">${jacksShowLabel(n,{weekday:'long',month:'long'})} · 6:30 – 9:30pm on the patio</div></div><div></div></div>`;
+const by={};shows.forEach(s=>{const k=s.date.slice(0,7);(by[k]=by[k]||[]).push(s)});
+document.getElementById('months').innerHTML=Object.entries(by).map(([k,list])=>{
+  const mname=new Date(k+'-15T12:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'});
+  return `<div class="month"><h2>${mname}</h2>`+list.map(s=>{const d=new Date(s.date+'T12:00:00'),r=rel(s.date);
+    return `<div class="show${r?' hot':''}${s.artist==='CC & Raffia'?' cc':''}"><div class="dt"><div><small>${d.toLocaleDateString('en-US',{weekday:'short'})}</small><b>${d.getDate()}</b></div></div><div><div class="a">${esc(s.artist)}</div><div class="t">${d.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})} · 6:30 – 9:30pm</div></div><span class="tag">${r||'Patio stage'}</span></div>`}).join('')+'</div>';
+}).join('');
+})();
+</script>
+<script>
+(()=>{const n=document.getElementById('nav'),b=document.getElementById('burger'),l=document.getElementById('links');
+addEventListener('scroll',()=>n.classList.toggle('scrolled',scrollY>20),{passive:true});
+b.addEventListener('click',()=>{l.classList.toggle('open');b.classList.toggle('x')});
+l.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{l.classList.remove('open');b.classList.remove('x')}));
+const y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();})();
+</script>
+<script data-goatcounter="https://rfigueroa-demos.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>(()=>{const d=document.querySelector('.demo');const set=()=>document.documentElement.style.setProperty('--demoH',(d?d.offsetHeight:0)+'px');set();addEventListener('resize',set);})();</script>
+</body>
+</html>
